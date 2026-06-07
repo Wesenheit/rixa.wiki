@@ -1,5 +1,3 @@
-# Installation
-
 There are two ways to install the library that are supported and depend on the
 PMIx distribution layer.
 
@@ -36,6 +34,5 @@ Instead, it would be built at the runtime by using lazy compilation. Beware that
 python -c "import rixa"
 ```
 This will compile library once and save the results in the torch cache.
-Parallel compilation should be avoided as different 
-If the library will not compiled at the beginning and `PMIX_rank` would be set library will throw
-an error!
+If the user won't compile the torch extension before the usage no error will be thrown.
+However, manual compilation is encouraged.
