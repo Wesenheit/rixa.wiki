@@ -5,10 +5,3 @@
 - [[Installation]]
 - [[Quick Start]]
 
-**Guides**
-- [[Configuration]]
-- [[Advanced Usage]]
-
-**Reference**
-- [[API Reference]]
-- [[Changelog]]

@@ -1,2 +1,2 @@
 ---
-[Home](Home) · [Issues](https://github.com/you/rixa/issues)
+[Home](Home) · [Issues](https://github.com/wesenheit/rixa/issues)

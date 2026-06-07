@@ -9,7 +9,7 @@ PMIx distribution layer.
 `rixa` requires user to provide own PMIx-based launcher. Hence, users should have own PMIx version of the library already installed.
 This version should be used to build `rixa` to minimize possible problems. In order to install the library from source one can use pip.
 
-If `torch` version is used it is advised to use
+If `torch` version is used two flags are required
 
 ```bash
 pip3 install --no-binary --no-build-isolation rixa[torch]
