@@ -6,6 +6,6 @@ It currently supports two major libraries:
 1. PyTorch > 2.8.0,
 2. Nvshmem.
 
-- [Installation instructions](/Installation.md)
-- [Quick start](/Quick-Start.md)
-- [Development](/Development.md)
+- [[Installation]]
+- [[Quick Start]]
+- [[Development]]
