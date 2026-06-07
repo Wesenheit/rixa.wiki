@@ -6,15 +6,15 @@ PMIx distribution layer.
 
 
 ## Source Compilation
-`rixa` requires user to provide own PMIx-based launcher. Hence, users should have own PMIx version of the library already installed.
-This version should be used to build `rixa` to minimize possible problems. In order to install the library from source one can use pip.
+`rixa` requires user to provide own PMIx-based launcher (prterun/Slurm/MPI). Hence, users should have own PMIx version of the library already installed.
+This version should be used to build `rixa` if possible.
 
-If `torch` version is used two flags are required
+If `torch` version is used two flags are required to install `rixa` with pip
 
 ```bash
 pip3 install --no-binary --no-build-isolation rixa[torch]
 ```
-This will install the library using PMIx version from the user environment and will compile the PyTorch extension
+This will install the library using PMIx version from the user environment  and will compile the PyTorch extension
 at the build time. One can achieve corresponding configuration by using `uv` and configuring `pyproject.toml`
 ```toml
 [tool.uv]
@@ -26,10 +26,11 @@ If user wants to install only core extension or NVSHMEM version `--no-build-isol
 
 
 ## Wheel Installation
-If there is no way to get the PMIx library exposed in the HPC environment one can install library with a wheel.
-Wheel contains the PMIx version 5.0.9 and can be used to connect to servers spawned with ABI-compatible versions (should be all PMIx 5.0).
-In such case no flags should be used during the installation process. However, in such case the PyTorch extension is not compiled at the start.
-Instead, it would be built at the runtime by using lazy compilation. Beware that before launching one should compile the extension:
+In some cases PMIx can be hidden from the user. It such case `rixa` can be installed with a wheel that supplements the PMIx.
+Wheel contains the PMIx version 5.0.9 that can be used to connect to servers spawned with ABI-compatible versions (should be all PMIx 5.0).
+In such case no flags should be used during the installation process. However, the PyTorch extension is not compiled at the build time
+(due to various PyTorch ABI problems).
+Instead, the extension will be lazy-compiled at the runtime. Beware that before launching one should compile the extension:
 ```bash
 python -c "import rixa"
 ```
